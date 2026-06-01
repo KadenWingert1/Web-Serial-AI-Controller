@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hybrid Web-Serial AI Controller</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-slate-900 text-white min-h-screen">
+    <div class="max-w-6xl mx-auto p-6">
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-4xl font-bold mb-2">Hybrid Web-Serial AI Controller</h1>
+
+        <p class="text-slate-400">
+          Choose whether each message goes through the local host or the
+          connected serial Arduino
+        </p>
+      </div>
+
+      <div
+        id="feedbackBanner"
+        class="hidden mb-6 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-rose-200"
+      ></div>
+
+      <!-- Status Bar -->
+      <div
+        class="bg-slate-800 rounded-xl p-4 mb-6 flex flex-wrap gap-4 items-center"
+      >
+        <button
+          id="connectBtn"
+          class="bg-green-600 hover:bg-green-700 px-5 py-2 rounded-lg font-semibold"
+        >
+          Connect Device
+        </button>
+
+        <button
+          id="disconnectBtn"
+          disabled
+          class="bg-slate-600 text-slate-400 px-5 py-2 rounded-lg font-semibold cursor-not-allowed disabled:opacity-60"
+        >
+          Disconnect
+        </button>
+
+        <div>
+          Status:
+          <span id="connectionStatus" class="text-red-400"> Disconnected </span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Chat Panel -->
+        <div class="lg:col-span-2">
+          <div class="bg-slate-800 rounded-xl p-4">
+            <h2 class="text-xl font-bold mb-4">AI / Hardware Console</h2>
+
+            <div
+              id="chatWindow"
+              class="terminal h-96 bg-slate-900 rounded-lg p-4 mb-4 overflow-y-auto"
+            ></div>
+
+            <div class="flex gap-3">
+              <input
+                id="messageInput"
+                type="text"
+                placeholder="Type a message to route"
+                class="flex-1 px-4 py-3 rounded-lg bg-slate-700 outline-none"
+              />
+
+              <button
+                id="sendLocalBtn"
+                class="bg-blue-600 hover:bg-blue-700 px-6 rounded-lg"
+              >
+                Send via Localhost
+              </button>
+
+              <button
+                id="sendSerialBtn"
+                disabled
+                class="bg-slate-600 text-slate-400 px-6 rounded-lg cursor-not-allowed disabled:opacity-60"
+              >
+                Send via Serial
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div>
+          <div class="bg-slate-800 rounded-xl p-4 mb-6">
+            <h3 class="text-lg font-bold mb-3">Message Examples</h3>
+
+            <ul class="space-y-2 text-slate-300">
+              <li>What is the capital of France?</li>
+              <li>Turn on the garage lights</li>
+              <li>Read the current sensor value</li>
+              <li>Send status to the device</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-800 rounded-xl p-4">
+            <h3 class="text-lg font-bold mb-3">Routing Logic</h3>
+
+            <ul class="space-y-2 text-slate-300 text-sm">
+              <li>Localhost button → `/api/chat` on this server</li>
+              <li>Serial button → send over Web Serial to Arduino</li>
+              <li>Serial errors about internet access are shown inline</li>
+              <li>Enter key defaults to Localhost</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
